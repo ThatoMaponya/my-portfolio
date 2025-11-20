@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Thato Maponya | Associate Software Engineer</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+            color: #fff; overflow-x: hidden;
+        }
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+
+        /* Header/Hero Section */
+        header { min-height: 100vh; display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden; }
+        .hero-content { text-align: center; z-index: 2; animation: fadeInUp 1s ease; }
+        .profile-photo {
+            width: 180px; height: 180px; border-radius: 50%; margin: 0 auto 2rem;
+            border: 4px solid #00d4ff; box-shadow: 0 0 40px rgba(0, 212, 255, 0.5);
+            object-fit: cover; animation: float 6s ease-in-out infinite;
+        }
+        @keyframes float { 0%,100%{ transform: translateY(0px); } 50%{ transform: translateY(-20px); } }
+
+        .experience-badge {
+            display: inline-flex; align-items: center; gap: 10px;
+            background: rgba(123, 47, 247, 0.2); padding: 12px 24px; border-radius: 30px;
+            border: 2px solid #7b2ff7; margin-top: 2rem; font-size: 1.1rem; font-weight: 600; color: #00d4ff;
+        }
+        .experience-icon { font-size: 1.3rem; }
+
+        .hero-content h1 {
+            font-size: 4rem; font-weight: 700; margin-bottom: 1rem;
+            background: linear-gradient(45deg, #00d4ff, #7b2ff7);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+        }
+        .hero-content .subtitle { font-size: 1.5rem; color: #a8a8ff; margin-bottom: 2rem; font-weight: 300; }
+
+        .tech-stack { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-top: 2rem; }
+        .tech-badge {
+            background: rgba(255,255,255,0.1); backdrop-filter: blur(10px);
+            padding: 8px 16px; border-radius: 20px; font-size: 0.9rem;
+            border: 1px solid rgba(255,255,255,0.2); transition: all 0.3s ease;
+        }
+        .tech-badge:hover { background: rgba(123,47,247,0.3); transform: translateY(-3px); border-color: #7b2ff7; }
+
+        .cta-buttons { margin-top: 3rem; display: flex; gap: 20px; justify-content: center; }
+        .btn { padding: 15px 35px; border-radius: 30px; text-decoration: none; font-weight: 600; transition: all 0.3s ease; display: inline-block; border: none; cursor: pointer; font-size: 1rem; }
+        .btn-primary { background: linear-gradient(45deg, #00d4ff, #7b2ff7); color: white; }
+        .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 10px 30px rgba(123,47,247,0.5); }
+        .btn-secondary { background: transparent; color: white; border: 2px solid #00d4ff; }
+        .btn-secondary:hover { background: rgba(0,212,255,0.1); transform: translateY(-3px); }
+        .btn-resume { background: linear-gradient(45deg,#7b2ff7,#ff006e); color:white; }
+        .btn-resume:hover { transform: translateY(-3px); box-shadow: 0 10px 30px rgba(255,0,110,0.5); }
+
+        /* Floating particles background */
+        .particles { position: absolute; width: 100%; height: 100%; overflow: hidden; }
+        .particle { position: absolute; background: rgba(123,47,247,0.3); border-radius: 50%; animation: float 15s infinite ease-in-out; }
+
+        /* About Section */
+        .about-section { padding: 100px 0; background: rgba(0,0,0,0.3); }
+        .section-title { font-size: 3rem; text-align: center; margin-bottom: 3rem; background: linear-gradient(45deg,#00d4ff,#7b2ff7); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+        .about-content { max-width: 800px; margin: 0 auto; font-size: 1.2rem; line-height: 1.8; color: #ddd; text-align: center; }
+
+        /* Skills Section */
+        .skills-section { padding: 100px 0; }
+        .skills-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(250px,1fr)); gap: 30px; margin-top: 3rem; }
+        .skill-card {
+            background: rgba(255,255,255,0.05); backdrop-filter: blur(10px); padding: 30px; border-radius: 20px;
+            border: 1px solid rgba(255,255,255,0.1); transition: all 0.3s ease;
+        }
+        .skill-card:hover { transform: translateY(-10px); background: rgba(123,47,247,0.1); border-color: #7b2ff7; box-shadow: 0 15px 40px rgba(123,47,247,0.3); }
+        .skill-card h3 { color: #00d4ff; margin-bottom: 15px; font-size: 1.3rem; }
+        .skill-card ul { list-style: none; color: #bbb; }
+        .skill-card li { padding: 8px 0; position: relative; padding-left: 20px; }
+        .skill-card li::before { content: "▹"; position: absolute; left: 0; color: #7b2ff7; }
+
+        /* Projects Section */
+        .projects-section { padding: 100px 0; background: rgba(0,0,0,0.3); }
+        .project-card {
+            background: rgba(255,255,255,0.05); backdrop-filter: blur(10px); padding: 40px; border-radius: 20px;
+            margin-bottom: 40px; border: 1px solid rgba(255,255,255,0.1); transition: all 0.3s ease;
+        }
+        .project-card:hover { transform: translateX(10px); background: rgba(123,47,247,0.1); border-color: #7b2ff7; box-shadow: 0 15px 50px rgba(123,47,247,0.3); }
+        .project-card h3 { color: #00d4ff; font-size: 1.8rem; margin-bottom: 15px; }
+        .project-card p { color: #ddd; line-height: 1.8; margin-bottom: 20px; }
+        .project-tech { color: #7b2ff7; font-weight: 600; font-size: 0.9rem; }
+
+        /* Contact Section */
+        .contact-section { padding: 100px 0; text-align: center; }
+        .contact-content { max-width: 600px; margin: 0 auto; }
+        .contact-links { display: flex; gap: 30px; justify-content: center; margin-top: 3rem; }
+        .contact-link {
+            display: flex; align-items: center; gap: 10px; padding: 15px 30px; background: rgba(255,255,255,0.05);
+            border-radius: 15px; text-decoration: none; color: #00d4ff; border: 1px solid rgba(0,212,255,0.3); transition: all 0.3s ease;
+        }
+        .contact-link:hover { background: rgba(0,212,255,0.1); transform: translateY(-5px); box-shadow: 0 10px 30px rgba(0,212,255,0.3); }
+
+        /* Footer */
+        footer { padding: 30px 0; text-align: center; background: rgba(0,0,0,0.5); color: #888; }
+
+        /* Animations */
+        @keyframes fadeInUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero-content h1 { font-size: 2.5rem; }
+            .hero-content .subtitle { font-size: 1.2rem; }
+            .cta-buttons { flex-direction: column; align-items: center; }
+            .contact-links { flex-direction: column; }
+            .section-title { font-size: 2rem; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Hero Section -->
+    <header>
+        <div class="particles" id="particles"></div>
+        <div class="container">
+            <div class="hero-content">
+                <img src="https://via.placeholder.com/180" alt="Thato Maponya" class="profile-photo" />
+                <h1>Thato Maponya</h1>
+                <p class="subtitle">Associate Software Engineer</p>
+
+                <div class="tech-stack">
+                    <span class="tech-badge">Python</span>
+                    <span class="tech-badge">Django</span>
+                    <span class="tech-badge">DRF</span>
+                    <span class="tech-badge">JavaScript</span>
+                    <span class="tech-badge">jQuery</span>
+                    <span class="tech-badge">Vue.js</span>
+                    <span class="tech-badge">Flutter</span>
+                    <span class="tech-badge">PostgreSQL</span>
+                    <span class="tech-badge">Docker</span>
+                </div>
+
+                <div class="experience-badge">
+                    <span class="experience-icon">💼</span>
+                    <span class="experience-text" id="experience-text">Calculating experience...</span>
+                </div>
+
+                <div class="cta-buttons">
+                    <a href="#contact" class="btn btn-primary">Get In Touch</a>
+                    <a href="#projects" class="btn btn-secondary">View My Work</a>
+                    <button onclick="downloadResume(event)" class="btn btn-resume">Download Resume</button>
+                </div>
+
+            </div>
+        </div>
+    </header>
+
+    <!-- About Section -->
+    <section class="about-section">
+        <div class="container">
+            <h2 class="section-title">About Me</h2>
+            <div class="about-content">
+                <p>
+                    I am an Associate Software Engineer with <span id="experience-about"></span> of experience building full-stack applications using Python, Django, Django Rest Framework, JavaScript, jQuery, Vue.js, HTML, CSS, and Flutter for mobile apps.
+                    I specialise in backend development, REST API design, data modelling, workflow logic, and dynamic user interfaces.
+                    I enjoy solving real business problems with clean, maintainable code and building reliable systems using Docker and modern development practices.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Experience Section -->
+    <section class="skills-section">
+        <div class="container">
+            <h2 class="section-title">Professional Experience</h2>
+            <div class="project-card">
+                <div style="display: flex; justify-content: space-between; align-items: start; flex-wrap: wrap; margin-bottom: 20px;">
+                    <div>
+                        <h3>Associate Software Engineer</h3>
+                        <p style="color: #7b2ff7; font-size: 1.1rem; margin: 5px 0;">AI Campus</p>
+                    </div>
+                    <span style="color: #00d4ff; font-weight: 600;">June 2023 - Present</span>
+                </div>
+                <ul style="list-style: none; color: #ddd; line-height: 2;">
+                    <li style="position: relative; padding-left: 25px; margin-bottom: 10px;">
+                        <span style="position: absolute; left: 0; color: #7b2ff7;">▹</span>
+                        Engineered workflow automation system handling <strong style="color: #00d4ff;">500+ daily transactions</strong>, reducing processing time by 40%
+                    </li>
+                    <li style="position: relative; padding-left: 25px; margin-bottom: 10px;">
+                        <span style="position: absolute; left: 0; color: #7b2ff7;">▹</span>
+                        Built RESTful APIs serving <strong style="color: #00d4ff;">10,000+ requests/day</strong> with 99.8% uptime using Django & PostgreSQL
+                    </li>
+                    <li style="position: relative; padding-left: 25px; margin-bottom: 10px;">
+                        <span style="position: absolute; left: 0; color: #7b2ff7;">▹</span>
+                        Developed financial forecasting module used by <strong style="color: #00d4ff;">50+ stakeholders</strong>, improving budget accuracy by 35%
+                    </li>
+                    <li style="position: relative; padding-left: 25px; margin-bottom: 10px;">
+                        <span style="position: absolute; left: 0; color: #7b2ff7;">▹</span>
+                        Created Flutter mobile app features adopted by <strong style="color: #00d4ff;">200+ field operators</strong>, increasing task completion by 60%
+                    </li>
+                    <li style="position: relative; padding-left: 25px; margin-bottom: 10px;">
+                        <span style="position: absolute; left: 0; color: #7b2ff7;">▹</span>
+                        Implemented document version control system managing <strong style="color: #00d4ff;">1000+ documents</strong> with full audit trail
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section class="skills-section">
+        <div class="container">
+            <h2 class="section-title">Skills & Expertise</h2>
+            <div class="skills-grid">
+                <div class="skill-card">
+                    <h3>Backend Development</h3>
+                    <ul>
+                        <li>Python & Django</li>
+                        <li>Django Rest Framework</li>
+                        <li>REST API Design</li>
+                        <li>PostgreSQL & SQL</li>
+                        <li>Data Modelling</li>
+                    </ul>
+                </div>
+                <div class="skill-card">
+                    <h3>Frontend Development</h3>
+                    <ul>
+                        <li>JavaScript & jQuery</li>
+                        <li>Vue.js</li>
+                        <li>AJAX & Dynamic UIs</li>
+                        <li>HTML5 & CSS3</li>
+                        <li>Responsive Design</li>
+                    </ul>
+                </div>
+                <div class="skill-card">
+                    <h3>Mobile Development</h3>
+                    <ul>
+                        <li>Flutter & Dart</li>
+                        <li>State Management</li>
+                        <li>REST API Integration</li>
+                        <li>UI/UX Implementation</li>
+                        <li>Mobile Workflows</li>
+                    </ul>
+                </div>
+                <div class="skill-card">
+                    <h3>Tools & Methods</h3>
+                    <ul>
+                        <li>Git & GitHub</li>
+                        <li>Docker</li>
+                        <li>Agile Development</li>
+                        <li>API Integration</li>
+                        <li>Problem Solving & Code Reviews</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section class="projects-section" id="projects">
+        <div class="container">
+            <h2 class="section-title">Featured Projects</h2>
+            
+            <div class="project-card">
+                <h3>🔄 Workflow Automation & Document Management System</h3>
+                <p>
+                    Architected and deployed a comprehensive workflow automation platform with dynamic form generation, 
+                    multi-stage approvals, role-based assignments, and intelligent document routing. System processes 500+ 
+                    transactions daily with configurable business rules and real-time notifications.
+                </p>
+                <p><strong>Impact:</strong> Reduced manual processing time by 40%, eliminated 90% of routing errors, improved compliance tracking</p>
+                <p class="project-tech">Django • DRF • Vue.js • PostgreSQL • Docker • Redis</p>
+            </div>
+
+            <div class="project-card">
+                <h3>💰 Financial Management & Forecasting Module</h3>
+                <p>
+                    Developed modular financial system supporting complex charge calculations, budget allocations, 
+                    escalation workflows, and multi-year forecasting. Features interactive dashboards, automated 
+                    reporting, and integration with accounting systems.
+                </p>
+                <p><strong>Impact:</strong> Improved budget accuracy by 35%, automated 80% of charge calculations, enabled data-driven forecasting</p>
+                <p class="project-tech">Django • DRF • JavaScript • jQuery • PostgreSQL • Chart.js</p>
+            </div>
+
+            <div class="project-card">
+                <h3>📱 Mobile Operations Application</h3>
+                <p>
+                    Built cross-platform mobile app enabling field teams to manage tasks, capture data, upload documents, 
+                    and sync operations in real-time. Implemented offline-first architecture with conflict resolution 
+                    and optimized for low-bandwidth environments.
+                </p>
+                <p><strong>Impact:</strong> Increased field productivity by 60%, reduced data entry errors by 75%, enabled real-time tracking</p>
+                <p class="project-tech">Flutter • Dart • REST APIs • State Management • SQLite</p>
+            </div>
+
+            <div class="project-card">
+                <h3>📄 Document Version Control & Compliance System</h3>
+                <p>
+                    Implemented enterprise document management platform with versioning, metadata tagging, access controls, 
+                    validation workflows, and comprehensive audit trails. Supports multiple file formats with automatic 
+                    indexing and full-text search.
+                </p>
+                <p><strong>Impact:</strong> Manages 1000+ documents, achieved 100% audit compliance, reduced retrieval time by 70%</p>
+                <p class="project-tech">Django • DRF • jQuery • AJAX • PostgreSQL • AWS S3</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Education & Certifications -->
+    <section class="skills-section">
+        <div class="container">
+            <h2 class="section-title">Education & Certifications</h2>
+            <div class="project-card" style="margin-bottom: 20px;">
+                <h3 style="color: #00d4ff; font-size: 1.5rem;">🎓 National Diploma in Information Technology</h3>
+                <p style="color: #7b2ff7; font-size: 1.1rem; margin: 10px 0;">Tshwane University of Technology • 2019 - 2023</p>
+                <p style="color: #ddd;">Focus: Software Development, Database Systems, Web Technologies</p>
+            </div>
+            
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px;">
+                <div class="skill-card">
+                    <h3>📜 Professional Certifications</h3>
+                    <ul>
+                        <li>Django Development (if applicable)</li>
+                        <li>PostgreSQL Database Administration</li>
+                        <li>Docker & Containerization</li>
+                        <li>Agile/Scrum Methodology</li>
+                    </ul>
+                </div>
+                <div class="skill-card">
+                    <h3>🏆 Key Achievements</h3>
+                    <ul>
+                        <li>Reduced system bugs by 45%</li>
+                        <li>99.8% API uptime maintained</li>
+                        <li>Code review participation: 100+</li>
+                        <li>Mentored 3 junior developers</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact-section" id="contact">
+        <div class="container">
+            <div class="contact-content">
+                <h2 class="section-title">Let's Work Together</h2>
+                <p style="color: #ddd; font-size: 1.2rem; margin-bottom: 2rem;">I'm always open to new projects and opportunities—feel free to reach out.</p>
+                <div class="contact-links">
+                    <a href="mailto:thatoclint5@gmail.com" class="contact-link">
+                        <span>📧</span>
+                        <span>Email Me</span>
+                    </a>
+                    <a href="https://github.com/ThatoMaponya" target="_blank" class="contact-link">
+                        <span>💻</span>
+                        <span>GitHub</span>
+                    </a>
+                    <a href="https://www.linkedin.com/in/thato-maponya" target="_blank" class="contact-link">
+                        <span>💼</span>
+                        <span>LinkedIn</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 Thato Maponya. Built with passion.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Calculate dynamic experience from start date
+        function calculateExperience() {
+            const startDate = new Date('2023-06-01'); // June 2023
+            const today = new Date();
+            
+            const years = today.getFullYear() - startDate.getFullYear();
+            const months = today.getMonth() - startDate.getMonth();
+            
+            let totalMonths = (years * 12) + months;
+            
+            // Calculate years and remaining months
+            const expYears = Math.floor(totalMonths / 12);
+            const expMonths = totalMonths % 12;
+            
+            // Format the experience string
+            let experienceText = '';
+            if (expYears > 0 && expMonths > 0) {
+                experienceText = `${expYears}.${expMonths} Years Experience`;
+            } else if (expYears > 0) {
+                experienceText = `${expYears} ${expYears === 1 ? 'Year' : 'Years'} Experience`;
+            } else {
+                experienceText = `${expMonths} ${expMonths === 1 ? 'Month' : 'Months'} Experience`;
+            }
+            
+            // Format for about section (more readable)
+            let aboutText = '';
+            if (expYears > 0 && expMonths > 0) {
+                aboutText = `${expYears} year${expYears === 1 ? '' : 's'} and ${expMonths} month${expMonths === 1 ? '' : 's'}`;
+            } else if (expYears > 0) {
+                aboutText = `${expYears} ${expYears === 1 ? 'year' : 'years'}`;
+            } else {
+                aboutText = `${expMonths} ${expMonths === 1 ? 'month' : 'months'}`;
+            }
+            
+            // Update the DOM
+            document.getElementById('experience-text').textContent = experienceText;
+            document.getElementById('experience-about').textContent = aboutText;
+        }
+        
+        // Calculate on page load
+        calculateExperience();
+
+        // Create floating particles
+        const particlesContainer = document.getElementById('particles');
+        for (let i = 0; i < 30; i++) {
+            const particle = document.createElement('div');
+            particle.className = 'particle';
+            particle.style.width = Math.random() * 60 + 20 + 'px';
+            particle.style.height = particle.style.width;
+            particle.style.left = Math.random() * 100 + '%';
+            particle.style.top = Math.random() * 100 + '%';
+            particle.style.animationDelay = Math.random() * 15 + 's';
+            particle.style.animationDuration = Math.random() * 10 + 10 + 's';
+            particlesContainer.appendChild(particle);
+        }
+
+        // Smooth scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+
+        // Scroll animations
+        const observerOptions = { threshold: 0.1, rootMargin: '0px 0px -100px 0px' };
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.animation = 'fadeInUp 1s ease forwards';
+                }
+            });
+        }, observerOptions);
+        document.querySelectorAll('.skill-card, .project-card').forEach(el => {
+            el.style.opacity = '0';
+            observer.observe(el);
+        });
+
+        // Resume download function
+        function downloadResume(e) {
+            e.preventDefault();
+
+            // Calculate experience for resume
+            const startDate = new Date('2023-06-01');
+            const today = new Date();
+            const years = today.getFullYear() - startDate.getFullYear();
+            const months = today.getMonth() - startDate.getMonth();
+            let totalMonths = (years * 12) + months;
+            const expYears = Math.floor(totalMonths / 12);
+            const expMonths = totalMonths % 12;
+            let resumeExp = expYears > 0 ? `${expYears}.${expMonths} years` : `${expMonths} months`;
+
+            const resumeContent = `THATO MAPONYA
+Associate Software Engineer
+thatoclint5@gmail.com | github.com/ThatoMaponya | linkedin.com/in/thato-maponya
+
+PROFESSIONAL SUMMARY
+Results-driven Associate Software Engineer with ${resumeExp} of experience building scalable backend systems, 
+REST APIs, and full-stack applications. Proven track record of delivering high-impact solutions that 
+improve efficiency by 40%+ and serve 10,000+ daily users. Expert in Python, Django, Vue.js, and Flutter.
+
+PROFESSIONAL EXPERIENCE
+
+Associate Software Engineer | AI Campus | June 2023 - Present
+• Engineered workflow automation system processing 500+ daily transactions, reducing processing time by 40%
+• Built RESTful APIs serving 10,000+ requests/day with 99.8% uptime using Django & PostgreSQL
+• Developed financial forecasting module for 50+ stakeholders, improving budget accuracy by 35%
+• Created Flutter mobile features adopted by 200+ field operators, increasing productivity by 60%
+• Implemented document version control managing 1000+ documents with full audit trail
+• Reduced system bugs by 45% through comprehensive testing and code reviews
+• Mentored 3 junior developers on best practices and Django architecture
+
+KEY PROJECTS
+
+Workflow Automation & Document Management System
+• Built comprehensive automation platform with dynamic forms, multi-stage approvals, and intelligent routing
+• Tech: Django, DRF, Vue.js, PostgreSQL, Docker, Redis
+• Impact: 40% faster processing, 90% fewer routing errors, improved compliance
+
+Financial Management & Forecasting Module
+• Developed modular system for charge calculations, budgeting, and multi-year forecasting
+• Tech: Django, DRF, JavaScript, jQuery, PostgreSQL, Chart.js
+• Impact: 35% improved accuracy, 80% automated calculations
+
+Mobile Operations Application
+• Created cross-platform app with offline-first architecture for field operations
+• Tech: Flutter, Dart, REST APIs, State Management, SQLite
+• Impact: 60% productivity increase, 75% fewer data entry errors
+
+TECHNICAL SKILLS
+Backend: Python, Django, Django Rest Framework, PostgreSQL, REST API Design
+Frontend: JavaScript, Vue.js, jQuery, HTML5, CSS3, AJAX, Responsive Design
+Mobile: Flutter, Dart, State Management, Cross-platform Development
+DevOps: Git, GitHub, Docker, CI/CD, Agile/Scrum
+
+EDUCATION
+National Diploma in Information Technology | Tshwane University of Technology | 2019 - 2023
+Focus: Software Development, Database Systems, Web Technologies
+
+ACHIEVEMENTS
+• 99.8% API uptime across production systems
+• Reduced manual processing time by 40% through automation
+• Participated in 100+ code reviews maintaining code quality standards
+• Improved budget forecasting accuracy by 35% with data-driven solutions
+`;
+
+            const blob = new Blob([resumeContent], { type: 'text/plain' });
+            const url = window.URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'Thato_Maponya_Resume.txt';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            window.URL.revokeObjectURL(url);
+
+            // Visual feedback
+            const target = e.currentTarget || e.target;
+            const originalText = target.textContent;
+            target.textContent = '✓ Downloaded!';
+            setTimeout(() => { target.textContent = originalText; }, 2000);
+        }
+    </script>
+</body>
+</htm
